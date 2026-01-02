@@ -14,6 +14,11 @@ export const Dashboard: React.FC = () => {
       navigate('/');
     }
   }, [session, loading, navigate]);
+
+  const handleSignOut = async () => {
+    await supabase.auth.signOut();
+    navigate('/');
+  };
   
   if (loading) {
     return (
@@ -37,7 +42,7 @@ export const Dashboard: React.FC = () => {
               🔄 Sync channel
             </button>
             <button 
-              onClick={() => supabase.auth.signOut()}
+              onClick={handleSignOut}
               className="px-4 py-2 bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition-colors rounded-lg font-medium shadow-sm"
             >
               Logout
